@@ -1,0 +1,64 @@
+version: 2
+
+sources:
+  - name: banking
+    database: banking
+    schema: public
+    tables:
+      - name: transactions
+        description: "Raw transaction data from the banking system"
+        columns:
+          - name: transaction_id
+            description: "Unique identifier for each transaction"
+            tests:
+              - unique
+              - not_null
+          - name: account_id
+            description: "Account associated with the transaction"
+            tests:
+              - not_null
+          - name: amount
+            description: "Transaction amount"
+            tests:
+              - not_null
+
+      - name: accounts
+        description: "Customer account information"
+        columns:
+          - name: account_id
+            description: "Unique identifier for each account"
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            description: "Customer who owns the account"
+            tests:
+              - not_null
+
+models:
+  - name: stg_transactions
+    description: "Staged transaction data with basic transformations"
+    columns:
+      - name: transaction_id
+        description: "Unique transaction identifier"
+        tests:
+          - unique
+          - not_null
+      - name: transaction_direction
+        description: "Whether transaction is credit or debit"
+        tests:
+          - accepted_values:
+              values: ['credit', 'debit', 'zero']
+
+  - name: stg_accounts
+    description: "Staged account data with basic transformations"
+    columns:
+      - name: account_id
+        description: "Unique account identifier"
+        tests:
+          - unique
+          - not_null
+      - name: is_active
+        description: "Whether the account is currently active"
+        tests:
+          - not_null

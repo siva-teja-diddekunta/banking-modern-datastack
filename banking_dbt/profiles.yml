@@ -1,0 +1,23 @@
+banking_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: banking
+      schema: public
+      threads: 4
+      keepalives_idle: 0
+    prod:
+      type: postgres
+      host: postgres
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: banking
+      schema: public
+      threads: 8
+      keepalives_idle: 0
